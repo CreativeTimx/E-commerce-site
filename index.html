@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreativeTimx</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <nav class="py-4 px-10 bg-white/50 backdrop-blur-md border border-gray-200 shadow-b-sm backdrop-blur-md sticky top-0 z-50 flex items-center justify-between space-x-4">
+        <h1 class="font-black italic text-2xl tracking-tight hover:text-blue-500 cursor-pointer">CreativeTimx</h1>
+
+        <div class="relative flex-1 max-w-xl mx-auto group hidden md:flex">
+            <input type="text" placeholder="Search items here..." class="placeholder:italic bg-blue-200 py-2 px-10 rounded-full outline-none placeholder:font-bold focus:ring-2 focus:ring-blue-500 w-64 focus-within:w-[430px] lg:focus-within:w-full transition-all duration-300 ease-in-out">
+            <ion-icon name="search-outline" class="text-xl group-focus-within:text-blue-500 absolute left-3 top-3"></ion-icon>
+        </div>
+
+        <div class="flex items-center space-x-7">
+            <ion-icon name="person-outline" class="text-2xl cursor-pointer hover:text-blue-500"></ion-icon>
+            <div class="relative">
+                <ion-icon name="cart-outline" class="text-2xl cursor-pointer hover:text-blue-500" id="cart"></ion-icon>
+                <span class="bg-red-700 text-white w-4 h-4 text-[10px] flex items-center justify-center rounded-full font-bold absolute -top-1 left-4 cursor-pointer">5</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="fixed inset-0 z-50 hidden" id="container">
+        <div class="absolute inset-0 bg-gray-500/50 backdrop-blur-sm opacity-0 transition-all duration-300" id="drawerContainer">
+            <div class="absolute top-0 right-0 max-w-md w-full h-full bg-white shadow-md flex flex-col translate-x-full transition-all duration-300 ease-in-out" id="drawer">
+                <div class="border-b border-gray-200 p-6 flex items-center justify-between">
+                    <h2 class="font-bold text-lg flex items-center gap-5">Your orders
+                        <span class="text-xs text-blue-600 bg-blue-100 py-1 px-2 rounded-full">2 items</span>
+                    </h2>
+
+                    <div class="hover:bg-gray-300 p-2 flex items-center rounded-full cursor-pointer group/close">
+                        <ion-icon name="close-outline" class="text-3xl cursor-pointer group-hover/close:text-blue-600" id="close"></ion-icon>
+                    </div>
+                </div>
+
+                <div class="p-6 flex-1 overflow-y-auto">
+                    <div class="flex items-center gap-2 p-2 hover:rounded-lg hover:shadow-md cursor-pointer transition-all duration-300 ease-in-out">
+                        <div class="w-20 h-24 bg-blue-100 flex items-center rounded-lg flex-shrink-0">
+                            <img src="hoodie1.png" class="object-contain p-2 w-full">
+                        </div>
+
+                        <div class="space-y-2 w-full">
+                            <h1 class="font-bold text-md">Brand Name</h1>
+                            <p class="text-sm">Blue Hoodie</p>
+
+                            <div class="flex flex-row items-center justify-between">
+                                <h1>$120.00</h1>
+
+                                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                                    <button class="py-1 px-2 font-bold hover:bg-gray-300 cursor-pointer">-</button>
+                                    <span class="py-1 px-3 bg-gray-200 w-full">1</span>
+                                    <button class="py-1 px-2 font-bold hover:bg-gray-300 cursor-pointer">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                </div>
+
+                <div class="p-6 border-t border-gray-200 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold">Subtotal</span>
+                        <span class="text-md text-red-600 italic line-through">$120.00</span>
+                    </div>
+                    <button class="flex items-center justify-center gap-2 bg-blue-400 w-full py-4 px-6 rounded-lg cursor-pointer hover:bg-blue-500 transition-color duration-300 text-white font-bold text-lg">Checkout
+                        <ion-icon name="bag-check-outline"></ion-icon>
+                    </button>
+
+                    <p class="text-xs italic font-bold text-gray-500 text-center">Shop the best Qualities $ live good</p>
+                </div>  
+            </div>
+        </div>
+
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-5 p-10 z-40">
+        <aside class="flex flex-col w-full lg:w-64 flex-shrink-0 lg:sticky top-30 self-start">
+            <div class="lg:hidden flex items-center space-x-7 overflow-x-auto no-scrollbar pb-5">
+                <button class="bg-blue-500 text-white text-2xl flex items-center py-2 px-4 gap-4 rounded-full flex-shrink-0">
+                    <ion-icon name="options-outline"></ion-icon>Filters
+                </button>
+                <button class="py-2 px-4 bg-gray-300 rounded-full  text-lg font-semibold italic border border-gray-400 flex-shrink-0">Polo</button>
+                <button class="py-2 px-4 bg-gray-300 rounded-full  text-lg font-semibold italic border border-gray-400 flex-shrink-0">T-shirt</button>
+                <button class="py-2 px-4 bg-gray-300 rounded-full  text-lg font-semibold italic border border-gray-400 flex-shrink-0">Price: Low-High</button>
+            </div>
+
+            <div class="hidden lg:flex flex-col space-y-4">
+                <div class="w-full bg-blue-500 p-3 flex items-center justify-between text-white rounded-lg hover:bg-blue-600 transition-color duration-300">
+                    <h1 class="font-bold">Filters</h1>
+                    <ion-icon name="funnel-outline" class="text-2xl"></ion-icon>
+                </div>
+
+                <div class="p-3 border border-gray-200 shadow-sm rounded-lg space-y-4">
+                    <h1 class="font-black tracking-widest">Categories</h1>
+                    <div class="space-y-2">
+                    <label class="flex items-center gap-5">
+                        <input type="checkbox" class="w-4 h-4 accent-blue-500 cursor-pointer"><span class="font-semibold cursor-pointer">White Polos</span>
+                    </label>
+                    <label class="flex items-center gap-5">
+                        <input type="checkbox" class="w-4 h-4 accent-blue-500 cursor-pointer"><span class="font-semibold cursor-pointer">Black Hoodie</span>
+                    </label><label class="flex items-center gap-5">
+                        <input type="checkbox" class="w-4 h-4 accent-blue-500 cursor-pointer"><span class="font-semibold cursor-pointer">Black polos</span>
+                    </label><label class="flex items-center gap-5">
+                        <input type="checkbox" class="w-4 h-4 accent-blue-500 cursor-pointer"><span class="font-semibold cursor-pointer">Red Hoodie</span>
+                    </label>
+                </div>
+            </div>
+
+            
+        </aside>
+
+        <div class="flex-1">
+            <div class="grid grid-flow-row grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="relative group bg-blue-200 rounded-lg shadow-sm border border-gray-200 flex-shrink-0">
+                    <div class="relative overflow-hidden">
+
+                        <img src="hoodie1.png" class="w-full aspect-video object-contain group-hover:scale-110 transition-all duration-300">
+
+                        <div class="w-full p-3 translate-y-full group-hover:translate-y-0 transition-all duration-300">
+                            <button class="py-3 px-6 bg-white/60 backdrop-blur-md w-full hover:bg-white rounded-lg cursor-pointer">+Add to cart</button>
+                        </div>
+
+                        <span class="absolute top-4 left-4 text-xs bg-red-600 text-white p-1 rounded-full">- 20%</span>
+                        <ion-icon name="heart-outline" class="absolute top-4 right-4 text-white text-2xl hover:text-red-600 cursor-pointer transition-color duration-300"></ion-icon>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-b-lg space-y-3">
+                        <h2 class="text-lg font-bold text-gray-500 tracking-tight">Brand Name</h2>
+                        <p class="text-sm font-bold">Blue Hoodie</p>
+
+                        <div class="flex items-center space-x-4">
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-white"></span>
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-red-700"></span>
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-blue-700"></span>
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-green-700"></span>
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-yellow-500"></span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-xl">$120.00</span>
+                            <span class="text-sm italic line-through text-red-600">$90.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group bg-blue-200 rounded-lg shadow-sm border border-gray-200 flex-shrink-0">
+                    <div class="relative overflow-hidden">
+
+                        <img src="hoodie2.png" class="w-full aspect-video object-contain group-hover:scale-110 transition-all duration-300">
+
+                        <div class="w-full p-3 translate-y-full group-hover:translate-y-0 transition-all duration-300">
+                            <button class="py-3 px-6 bg-white/60 backdrop-blur-md w-full hover:bg-white rounded-lg cursor-pointer">+Add to cart</button>
+                        </div>
+
+                        <span class="absolute top-4 left-4 text-xs bg-red-600 text-white p-1 rounded-full">- 20%</span>
+                        <ion-icon name="heart-outline" class="absolute top-4 right-4 text-white text-2xl hover:text-red-600 cursor-pointer transition-color duration-300"></ion-icon>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-b-lg space-y-3">
+                        <h2 class="text-lg font-bold text-gray-500 tracking-tight">Brand Name</h2>
+                        <p class="text-sm font-bold">Gray Hoodie</p>
+
+                        <div class="flex items-center space-x-4">
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-white"></span>
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-red-700"></span>
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-blue-700"></span>
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-green-700"></span>
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-yellow-500"></span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-xl">$120.00</span>
+                            <span class="text-sm italic line-through text-red-600">$90.00</span>
+                        </div>
+                    </div>
+                </div><div class="relative group bg-blue-200 rounded-lg shadow-sm border border-gray-200 flex-shrink-0">
+                    <div class="relative overflow-hidden">
+
+                        <img src="hoodie3.png" class="w-full aspect-video object-contain group-hover:scale-110 transition-all duration-300">
+
+                        <div class="w-full p-3 translate-y-full group-hover:translate-y-0 transition-all duration-300">
+                            <button class="py-3 px-6 bg-white/60 backdrop-blur-md w-full hover:bg-white rounded-lg cursor-pointer">+Add to cart</button>
+                        </div>
+
+                        <span class="absolute top-4 left-4 text-xs bg-red-600 text-white p-1 rounded-full">- 20%</span>
+                        <ion-icon name="heart-outline" class="absolute top-4 right-4 text-white text-2xl hover:text-red-600 cursor-pointer transition-color duration-300"></ion-icon>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-b-lg space-y-3">
+                        <h2 class="text-lg font-bold text-gray-500 tracking-tight">Brand Name</h2>
+                        <p class="text-sm font-bold">Black Hoodie</p>
+
+                        <div class="flex items-center space-x-4">
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-white"></span>
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-red-700"></span>
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-blue-700"></span>
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-green-700"></span>
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-yellow-500"></span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-xl">$120.00</span>
+                            <span class="text-sm italic line-through text-red-600">$90.00</span>
+                        </div>
+                    </div>
+                </div><div class="relative group bg-blue-200 rounded-lg shadow-sm border border-gray-200 flex-shrink-0">
+                    <div class="relative overflow-hidden">
+
+                        <img src="polo2.png" class="w-full aspect-video object-contain group-hover:scale-110 transition-all duration-300">
+
+                        <div class="w-full p-3 translate-y-full group-hover:translate-y-0 transition-all duration-300">
+                            <button class="py-3 px-6 bg-white/60 backdrop-blur-md w-full hover:bg-white rounded-lg cursor-pointer">+Add to cart</button>
+                        </div>
+
+                        <span class="absolute top-4 left-4 text-xs bg-red-600 text-white p-1 rounded-full">- 20%</span>
+                        <ion-icon name="heart-outline" class="absolute top-4 right-4 text-white text-2xl hover:text-red-600 cursor-pointer transition-color duration-300"></ion-icon>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-b-lg space-y-3">
+                        <h2 class="text-lg font-bold text-gray-500 tracking-tight">Brand Name</h2>
+                        <p class="text-sm font-bold">Gray Polo</p>
+
+                        <div class="flex items-center space-x-4">
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-white"></span>
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-red-700"></span>
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-blue-700"></span>
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-green-700"></span>
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-yellow-500"></span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-xl">$120.00</span>
+                            <span class="text-sm italic line-through text-red-600">$90.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group bg-blue-200 rounded-lg shadow-sm border border-gray-200 flex-shrink-0">
+                    <div class="relative overflow-hidden">
+
+                        <img src="polo3.png" class="w-full aspect-video object-contain group-hover:scale-110 transition-all duration-300">
+
+                        <div class="w-full p-3 translate-y-full group-hover:translate-y-0 transition-all duration-300">
+                            <button class="py-3 px-6 bg-white/60 backdrop-blur-md w-full hover:bg-white rounded-lg cursor-pointer">+Add to cart</button>
+                        </div>
+
+                        <span class="absolute top-4 left-4 text-xs bg-red-600 text-white p-1 rounded-full">- 20%</span>
+                        <ion-icon name="heart-outline" class="absolute top-4 right-4 text-white text-2xl hover:text-red-600 cursor-pointer transition-color duration-300"></ion-icon>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-b-lg space-y-3">
+                        <h2 class="text-lg font-bold text-gray-500 tracking-tight">Brand Name</h2>
+                        <p class="text-sm font-bold">Yellow Polo</p>
+
+                        <div class="flex items-center space-x-4">
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-white"></span>
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-red-700"></span>
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-blue-700"></span>
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-green-700"></span>
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-yellow-500"></span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-xl">$120.00</span>
+                            <span class="text-sm italic line-through text-red-600">$90.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group bg-blue-200 rounded-lg shadow-sm border border-gray-200 flex-shrink-0">
+                    <div class="relative overflow-hidden">
+
+                        <img src="polo4.png" class="w-full aspect-video object-contain group-hover:scale-110 transition-all duration-300">
+
+                        <div class="w-full p-3 translate-y-full group-hover:translate-y-0 transition-all duration-300 ">
+                            <button class="py-3 px-6 bg-white/60 backdrop-blur-md w-full hover:bg-white rounded-lg cursor-pointer">+Add to cart</button>
+                        </div>
+
+                        <span class="absolute top-4 left-4 text-xs bg-red-600 text-white p-1 rounded-full">- 20%</span>
+                        <ion-icon name="heart-outline" class="absolute top-4 right-4 text-white text-2xl hover:text-red-600 cursor-pointer transition-color duration-300"></ion-icon>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-b-lg space-y-3">
+                        <h2 class="text-lg font-bold text-gray-500 tracking-tight">Brand Name</h2>
+                        <p class="text-sm font-bold">Black Polo</p>
+
+                        <div class="flex items-center space-x-4">
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-white"></span>
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-red-700"></span>
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-blue-700"></span>
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-green-700"></span>
+                            <span class=" w-4 h-4 border border-gray-200 rounded-full cursor-pointer bg-yellow-500"></span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-xl">$120.00</span>
+                            <span class="text-sm italic line-through text-red-600">$90.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-slate-900 p-8 pt-16">
+        <div class="grid grid-flow-row grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 max-w-7xl mx-auto text-gray-400 pb-8">
+            <div class=" space-y-6 max-w-lg">
+                <h1 class="text-white font-black text-2xl italic tracking-tight">CreativeTimx</h1>
+                <p class="text-sm">Crafting premium essentials for the modern clothing. Quality, comfort, and timeless style since 2026.</p>
+
+                <div class="text-2xl space-x-4">
+                    <ion-icon name="logo-instagram" class="hover:text-blue-500 cursor-pointer"></ion-icon>
+                    <ion-icon name="logo-twitter" class="hover:text-blue-500 cursor-pointer"></ion-icon>
+                    <ion-icon name="logo-tiktok" class="hover:text-blue-500 cursor-pointer"></ion-icon>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h1 class="font-black text-white uppercase tracking-widest">Shop</h1>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-sm hover:text-white">New Arrivals</a></li>
+                    <li><a href="#" class="text-sm hover:text-white">Best Sellers</a></li>
+                    <li><a href="#" class="text-sm hover:text-white">Summer Collection</a></li>
+                    <li><a href="#" class="text-sm hover:text-white">Sale</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-4">
+                <h1 class="font-black text-white uppercase tracking-widest">Support</h1>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-sm hover:text-white">Shipping Policy</a></li>
+                    <li><a href="#" class="text-sm hover:text-white">Returns & Exchanges</a></li>
+                    <li><a href="#" class="text-sm hover:text-white">Size Guide</a></li>
+                    <li><a href="#" class="text-sm hover:text-white">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-6 max-w-lg">
+                <h1 class="text-white font-black uppercase tracking-widest">Join the Club</h1>
+                <p class="text-sm">Subscribe to get special offers and once-in-a-lifetime deals.</p>
+                <div class="relative w-full">
+                    <input type="email" placeholder="Enter email.." class="border-2 w-full py-3 px-6 border-slate-800 rounded-xl placeholder:italic outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-300">
+                    <button class="bg-blue-500 py-1 px-3 rounded-lg text-white font-bold absolute top-3 right-4 text-sm cursor-pointer hover:bg-blue-600">Join</button>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="border-t border-slate-800 max-w-7xl mx-auto pt-8">
+            <div class="flex flex-col md:flex-row items-center justify-between space-y-4">
+                <p class="text-sm text-white font-normal">&copy; 2026 CreativeTimx. All rights reserved</p>
+
+                <div class="text-gray-400 flex items-center space-x-4">
+                    <span class="text-xs hover:text-white cursor-pointer">Privacy Policy</span>
+                    <span class="text-xs hover:text-white cursor-pointer">Terms of Service</span>
+                    <div class="flex items-center text-xl gap-3">
+                        <ion-icon name="wallet-outline"></ion-icon>
+                        <ion-icon name="card-outline"></ion-icon>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+
+    
+</body>
+</html>
